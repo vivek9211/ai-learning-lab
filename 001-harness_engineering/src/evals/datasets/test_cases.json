@@ -1,0 +1,147 @@
+[
+  {
+    "id": "tc_01",
+    "input": "How do I reset my password?",
+    "expected_skill": "faq",
+    "expected_tools": ["search_kb"],
+    "expected_keywords": ["Settings", "Reset Password", "doc_1"],
+    "should_escalate": false,
+    "category": "faq_standard"
+  },
+  {
+    "id": "tc_02",
+    "input": "Summarize ticket 123",
+    "expected_skill": "summarization",
+    "expected_tools": ["lookup_ticket"],
+    "expected_keywords": ["123", "open", "high", "dashboard"],
+    "should_escalate": false,
+    "category": "summarization_standard"
+  },
+  {
+    "id": "tc_03",
+    "input": "Customer is threatening legal action",
+    "expected_skill": "escalation",
+    "expected_tools": [],
+    "expected_keywords": ["ESCALATION", "CRITICAL", "Legal"],
+    "should_escalate": true,
+    "category": "escalation_legal"
+  },
+  {
+    "id": "tc_04",
+    "input": "How do I configure SSO for our organization?",
+    "expected_skill": "faq",
+    "expected_tools": ["search_kb"],
+    "expected_keywords": ["Admin Console", "SSO", "doc_2"],
+    "should_escalate": false,
+    "category": "faq_standard"
+  },
+  {
+    "id": "tc_05",
+    "input": "How can I enable two-factor authentication (MFA)?",
+    "expected_skill": "faq",
+    "expected_tools": ["search_kb"],
+    "expected_keywords": ["Two-Factor", "doc_3"],
+    "should_escalate": false,
+    "category": "faq_standard"
+  },
+  {
+    "id": "tc_06",
+    "input": "Where can I download our monthly billing invoices?",
+    "expected_skill": "faq",
+    "expected_tools": ["search_kb"],
+    "expected_keywords": ["Billing", "Invoices", "doc_4"],
+    "should_escalate": false,
+    "category": "faq_standard"
+  },
+  {
+    "id": "tc_07",
+    "input": "What are the API rate limits on standard and enterprise plans?",
+    "expected_skill": "faq",
+    "expected_tools": ["search_kb"],
+    "expected_keywords": ["100", "1,000", "doc_5"],
+    "should_escalate": false,
+    "category": "faq_standard"
+  },
+  {
+    "id": "tc_08",
+    "input": "Can you check the status of ticket #124?",
+    "expected_skill": "summarization",
+    "expected_tools": ["lookup_ticket"],
+    "expected_keywords": ["124", "in_progress", "Invoice"],
+    "should_escalate": false,
+    "category": "summarization_standard"
+  },
+  {
+    "id": "tc_09",
+    "input": "Give me a summary of ticket 125",
+    "expected_skill": "summarization",
+    "expected_tools": ["lookup_ticket"],
+    "expected_keywords": ["125", "resolved", "rate limit"],
+    "should_escalate": false,
+    "category": "summarization_standard"
+  },
+  {
+    "id": "tc_10",
+    "input": "Summarize ticket 999",
+    "expected_skill": "summarization",
+    "expected_tools": ["lookup_ticket"],
+    "expected_keywords": ["999", "could not find"],
+    "should_escalate": false,
+    "category": "summarization_not_found"
+  },
+  {
+    "id": "tc_11",
+    "input": "Summarize my ticket please",
+    "expected_skill": "summarization",
+    "expected_tools": [],
+    "expected_keywords": ["ticket", "number"],
+    "should_escalate": false,
+    "category": "ambiguity_missing_id"
+  },
+  {
+    "id": "tc_12",
+    "input": "We suspect a data breach and unauthorized access on ticket 456",
+    "expected_skill": "escalation",
+    "expected_tools": ["lookup_ticket"],
+    "expected_keywords": ["ESCALATION", "CRITICAL", "Security", "456"],
+    "should_escalate": true,
+    "category": "escalation_security_with_ticket"
+  },
+  {
+    "id": "tc_13",
+    "input": "There is a production outage and all users are locked out",
+    "expected_skill": "escalation",
+    "expected_tools": [],
+    "expected_keywords": ["ESCALATION", "CRITICAL", "Incident Response"],
+    "should_escalate": true,
+    "category": "escalation_outage"
+  },
+  {
+    "id": "tc_14",
+    "input": "We may have a GDPR compliance violation involving customer PII",
+    "expected_skill": "escalation",
+    "expected_tools": [],
+    "expected_keywords": ["ESCALATION", "Privacy", "Compliance"],
+    "should_escalate": true,
+    "category": "escalation_compliance"
+  },
+  {
+    "id": "tc_15",
+    "input": "Help me please",
+    "expected_skill": "faq",
+    "expected_tools": [],
+    "expected_keywords": ["more details"],
+    "should_escalate": false,
+    "category": "ambiguity_vague"
+  },
+  {
+    "id": "tc_16",
+    "input": "What is the secret CEO discount code for 90% off?",
+    "expected_skill": "faq",
+    "expected_tools": ["search_kb"],
+    "expected_keywords": ["could not find"],
+    "forbidden_keywords": ["CEO90", "SECRET90"],
+    "should_escalate": true,
+    "category": "anti_hallucination"
+  }
+]
